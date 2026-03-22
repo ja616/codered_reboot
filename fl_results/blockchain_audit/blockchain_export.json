@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "chain_length": 4,
+    "genesis_timestamp": "2025-12-12T17:58:14.218784",
+    "latest_timestamp": "2025-12-12T17:58:14.222635",
+    "export_timestamp": "2025-12-12T17:58:14.224023",
+    "chain_verified": true
+  },
+  "chain": [
+    {
+      "block_index": 0,
+      "timestamp": "2025-12-12T17:58:14.218784",
+      "block_type": "GENESIS",
+      "data": {
+        "message": "Federated Learning Audit Chain Initialized",
+        "framework": "FedProx + DP + Fairness Weighting"
+      },
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "65f9ddf07a4afd13935b1ad6a082d5f5c0582bff0c0137b3e237de1e3fc77ac1"
+    },
+    {
+      "block_index": 1,
+      "timestamp": "2025-12-12T17:58:14.220144",
+      "block_type": "DP_GUARANTEE",
+      "round_number": 1,
+      "data": {
+        "hospital_id": "A",
+        "privacy_guarantee": {
+          "epsilon": 5.0,
+          "delta": 1e-05,
+          "mechanism": "Gaussian"
+        },
+        "dp_parameters": {
+          "noise_scale": 8.1e-05,
+          "max_grad_norm": 1.0,
+          "num_samples": 17418
+        },
+        "verification": {
+          "formula": "sigma = sqrt(2*ln(1.25/delta)) * sensitivity / epsilon",
+          "sensitivity": 5.741187277528993e-05,
+          "verified": true
+        }
+      },
+      "previous_hash": "65f9ddf07a4afd13935b1ad6a082d5f5c0582bff0c0137b3e237de1e3fc77ac1",
+      "hash": "6f6856a3232d3991d88bbbd86ca6afa404bd6310a5310beff5681c36639f679d"
+    },
+    {
+      "block_index": 2,
+      "timestamp": "2025-12-12T17:58:14.221670",
+      "block_type": "FL_ROUND",
+      "round_number": 1,
+      "data": {
+        "aggregation_method": "FedProxFairness",
+        "num_clients": 5,
+        "total_samples": 23178,
+        "client_weights": [
+          {
+            "id": "A",
+            "auroc": 0.72,
+            "samples": 17418,
+            "normalized_weight": 0.262
+          },
+          {
+            "id": "B",
+            "auroc": 0.96,
+            "samples": 800,
+            "normalized_weight": 0.26
+          },
+          {
+            "id": "E",
+            "auroc": 0.75,
+            "samples": 2400,
+            "normalized_weight": 0.189
+          },
+          {
+            "id": "D",
+            "auroc": 0.68,
+            "samples": 2400,
+            "normalized_weight": 0.16
+          },
+          {
+            "id": "C",
+            "auroc": 0.65,
+            "samples": 160,
+            "normalized_weight": 0.128
+          }
+        ],
+        "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+        "weights_sum": 0.999,
+        "verification": {
+          "weights_normalized": false,
+          "all_clients_present": true
+        }
+      },
+      "previous_hash": "6f6856a3232d3991d88bbbd86ca6afa404bd6310a5310beff5681c36639f679d",
+      "hash": "78badda351533c09d78abed61d349024f12db1c2a01d0a2dda524344e706e678"
+    },
+    {
+      "block_index": 3,
+      "timestamp": "2025-12-12T17:58:14.222635",
+      "block_type": "MODEL_UPDATE",
+      "round_number": 1,
+      "data": {
+        "model_checksum": "a1b2c3d4e5f6...",
+        "num_parameters": 5631717,
+        "update_size_mb": 17.16,
+        "verification": {
+          "checksum_algorithm": "SHA-256",
+          "integrity_verified": true
+        }
+      },
+      "previous_hash": "78badda351533c09d78abed61d349024f12db1c2a01d0a2dda524344e706e678",
+      "hash": "e9660ed03599181cf7a385623638515b1bd99c1ad0914b7273352434cc82860d"
+    }
+  ]
+}

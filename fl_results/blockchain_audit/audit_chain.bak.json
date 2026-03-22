@@ -1,0 +1,2871 @@
+[
+  {
+    "block_index": 0,
+    "timestamp": "2025-12-12T17:58:14.218784",
+    "block_type": "GENESIS",
+    "data": {
+      "message": "Federated Learning Audit Chain Initialized",
+      "framework": "FedProx + DP + Fairness Weighting"
+    },
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "65f9ddf07a4afd13935b1ad6a082d5f5c0582bff0c0137b3e237de1e3fc77ac1"
+  },
+  {
+    "block_index": 1,
+    "timestamp": "2025-12-12T17:58:14.220144",
+    "block_type": "DP_GUARANTEE",
+    "round_number": 1,
+    "data": {
+      "hospital_id": "A",
+      "privacy_guarantee": {
+        "epsilon": 5.0,
+        "delta": 1e-05,
+        "mechanism": "Gaussian"
+      },
+      "dp_parameters": {
+        "noise_scale": 8.1e-05,
+        "max_grad_norm": 1.0,
+        "num_samples": 17418
+      },
+      "verification": {
+        "formula": "sigma = sqrt(2*ln(1.25/delta)) * sensitivity / epsilon",
+        "sensitivity": 5.741187277528993e-05,
+        "verified": true
+      }
+    },
+    "previous_hash": "65f9ddf07a4afd13935b1ad6a082d5f5c0582bff0c0137b3e237de1e3fc77ac1",
+    "hash": "6f6856a3232d3991d88bbbd86ca6afa404bd6310a5310beff5681c36639f679d"
+  },
+  {
+    "block_index": 2,
+    "timestamp": "2025-12-12T17:58:14.221670",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23178,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.72,
+          "samples": 17418,
+          "normalized_weight": 0.262
+        },
+        {
+          "id": "B",
+          "auroc": 0.96,
+          "samples": 800,
+          "normalized_weight": 0.26
+        },
+        {
+          "id": "E",
+          "auroc": 0.75,
+          "samples": 2400,
+          "normalized_weight": 0.189
+        },
+        {
+          "id": "D",
+          "auroc": 0.68,
+          "samples": 2400,
+          "normalized_weight": 0.16
+        },
+        {
+          "id": "C",
+          "auroc": 0.65,
+          "samples": 160,
+          "normalized_weight": 0.128
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 0.999,
+      "verification": {
+        "weights_normalized": false,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "6f6856a3232d3991d88bbbd86ca6afa404bd6310a5310beff5681c36639f679d",
+    "hash": "78badda351533c09d78abed61d349024f12db1c2a01d0a2dda524344e706e678"
+  },
+  {
+    "block_index": 3,
+    "timestamp": "2025-12-12T17:58:14.222635",
+    "block_type": "MODEL_UPDATE",
+    "round_number": 1,
+    "data": {
+      "model_checksum": "a1b2c3d4e5f6...",
+      "num_parameters": 5631717,
+      "update_size_mb": 17.16,
+      "verification": {
+        "checksum_algorithm": "SHA-256",
+        "integrity_verified": true
+      }
+    },
+    "previous_hash": "78badda351533c09d78abed61d349024f12db1c2a01d0a2dda524344e706e678",
+    "hash": "e9660ed03599181cf7a385623638515b1bd99c1ad0914b7273352434cc82860d"
+  },
+  {
+    "block_index": 4,
+    "timestamp": "2025-12-13T02:14:25.719353",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 1500,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.4875949071993374,
+          "samples": 1000,
+          "normalized_weight": 0.6078694562471738
+        },
+        {
+          "id": "B",
+          "auroc": 0.4717867414479565,
+          "samples": 500,
+          "normalized_weight": 0.39213054375282613
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "e9660ed03599181cf7a385623638515b1bd99c1ad0914b7273352434cc82860d",
+    "hash": "310465973dc232e1639d2f0d56fa527ba1ca025d86bbf90576c404ab099ce6f9"
+  },
+  {
+    "block_index": 5,
+    "timestamp": "2025-12-13T02:14:26.971801",
+    "block_type": "FL_ROUND",
+    "round_number": 2,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 1500,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.47229630534659073,
+          "samples": 500,
+          "normalized_weight": 0.3952378107670411
+        },
+        {
+          "id": "A",
+          "auroc": 0.47958178526960316,
+          "samples": 1000,
+          "normalized_weight": 0.6047621892329588
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 0.9999999999999999,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "310465973dc232e1639d2f0d56fa527ba1ca025d86bbf90576c404ab099ce6f9",
+    "hash": "9b2b853a5108083a55c0886c083f11291d0e43982bf74efc31b5ebeeb9e3e84b"
+  },
+  {
+    "block_index": 6,
+    "timestamp": "2025-12-13T02:14:28.183412",
+    "block_type": "FL_ROUND",
+    "round_number": 3,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 1500,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.45994986136888294,
+          "samples": 500,
+          "normalized_weight": 0.3892958739277535
+        },
+        {
+          "id": "A",
+          "auroc": 0.47781509555313084,
+          "samples": 1000,
+          "normalized_weight": 0.6107041260722466
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "9b2b853a5108083a55c0886c083f11291d0e43982bf74efc31b5ebeeb9e3e84b",
+    "hash": "ce0792f9b333ea9109a2c2edcb7baeb418bb151a0b256ad50851496ce3a2532c"
+  },
+  {
+    "block_index": 7,
+    "timestamp": "2025-12-13T02:14:29.421661",
+    "block_type": "FL_ROUND",
+    "round_number": 4,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 1500,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.46808914669299007,
+          "samples": 500,
+          "normalized_weight": 0.39082411690864044
+        },
+        {
+          "id": "A",
+          "auroc": 0.48573670062216606,
+          "samples": 1000,
+          "normalized_weight": 0.6091758830913596
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "ce0792f9b333ea9109a2c2edcb7baeb418bb151a0b256ad50851496ce3a2532c",
+    "hash": "f37df2d3332c301158eb73f110d4f629ccc471e6ffaf0fbdce2e7d4616d6e15c"
+  },
+  {
+    "block_index": 8,
+    "timestamp": "2025-12-13T02:14:30.667239",
+    "block_type": "FL_ROUND",
+    "round_number": 5,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 1500,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.4921502694658681,
+          "samples": 1000,
+          "normalized_weight": 0.606480165096919
+        },
+        {
+          "id": "B",
+          "auroc": 0.47744249669179417,
+          "samples": 500,
+          "normalized_weight": 0.39351983490308096
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "f37df2d3332c301158eb73f110d4f629ccc471e6ffaf0fbdce2e7d4616d6e15c",
+    "hash": "a52578a86528ba1a44da2780ef7314ba6aff3fec2a47145e69dff84aa23dcca9"
+  },
+  {
+    "block_index": 9,
+    "timestamp": "2025-12-13T03:13:33.870478",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 600,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.47831267147175077,
+          "samples": 200,
+          "normalized_weight": 0.39688147315390837
+        },
+        {
+          "id": "A",
+          "auroc": 0.48399335959791256,
+          "samples": 400,
+          "normalized_weight": 0.6031185268460917
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "a52578a86528ba1a44da2780ef7314ba6aff3fec2a47145e69dff84aa23dcca9",
+    "hash": "ce7afe59d6816507b75940fe93ba2a26470765cf61679be1bc1c878cd3a91bf7"
+  },
+  {
+    "block_index": 10,
+    "timestamp": "2025-12-13T03:13:34.474081",
+    "block_type": "FL_ROUND",
+    "round_number": 2,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 600,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.49056011363195634,
+          "samples": 400,
+          "normalized_weight": 0.6022377434681955
+        },
+        {
+          "id": "B",
+          "auroc": 0.48434744374693217,
+          "samples": 200,
+          "normalized_weight": 0.3977622565318045
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "ce7afe59d6816507b75940fe93ba2a26470765cf61679be1bc1c878cd3a91bf7",
+    "hash": "52c457c28b0bd8243a2f6c2a2e90defd9f89d6b210499e60f90640a08c2944e7"
+  },
+  {
+    "block_index": 11,
+    "timestamp": "2025-12-13T03:13:35.046061",
+    "block_type": "FL_ROUND",
+    "round_number": 3,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 600,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.5068312515719243,
+          "samples": 400,
+          "normalized_weight": 0.6167702232716101
+        },
+        {
+          "id": "B",
+          "auroc": 0.4678580071817923,
+          "samples": 200,
+          "normalized_weight": 0.3832297767283898
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "52c457c28b0bd8243a2f6c2a2e90defd9f89d6b210499e60f90640a08c2944e7",
+    "hash": "9e2ddba688ec8d71a267911b95e19729b00b697f27d8b86ba7a92fa751ae29a4"
+  },
+  {
+    "block_index": 12,
+    "timestamp": "2025-12-13T03:13:35.670988",
+    "block_type": "FL_ROUND",
+    "round_number": 4,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 600,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.49158358411171277,
+          "samples": 400,
+          "normalized_weight": 0.607814987375784
+        },
+        {
+          "id": "B",
+          "auroc": 0.47455191299181065,
+          "samples": 200,
+          "normalized_weight": 0.3921850126242159
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 0.9999999999999999,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "9e2ddba688ec8d71a267911b95e19729b00b697f27d8b86ba7a92fa751ae29a4",
+    "hash": "e21cfaa52cacaea77e6d974ef89d1d99688f83bb3edfb7ea61d687b11e9ab9df"
+  },
+  {
+    "block_index": 13,
+    "timestamp": "2025-12-13T03:13:36.207432",
+    "block_type": "FL_ROUND",
+    "round_number": 5,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 600,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.501855186132424,
+          "samples": 200,
+          "normalized_weight": 0.39966514963960337
+        },
+        {
+          "id": "A",
+          "auroc": 0.5112477722040036,
+          "samples": 400,
+          "normalized_weight": 0.6003348503603967
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "e21cfaa52cacaea77e6d974ef89d1d99688f83bb3edfb7ea61d687b11e9ab9df",
+    "hash": "3dcac3e325d97f0cfc7376823e372d46314dd246612c056f77978fb2e4fe7b64"
+  },
+  {
+    "block_index": 14,
+    "timestamp": "2025-12-13T03:14:26.063338",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 600,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.5462870051980295,
+          "samples": 200,
+          "normalized_weight": 0.40304383369443036
+        },
+        {
+          "id": "A",
+          "auroc": 0.5664442532221736,
+          "samples": 400,
+          "normalized_weight": 0.5969561663055697
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "3dcac3e325d97f0cfc7376823e372d46314dd246612c056f77978fb2e4fe7b64",
+    "hash": "796f8e45e2ac69f24db9269a240f28f1f154bc00bff263dfa9c3362729e06387"
+  },
+  {
+    "block_index": 15,
+    "timestamp": "2025-12-13T03:14:26.676268",
+    "block_type": "FL_ROUND",
+    "round_number": 2,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 600,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.5641881439057306,
+          "samples": 400,
+          "normalized_weight": 0.607664299081152
+        },
+        {
+          "id": "B",
+          "auroc": 0.5243663001571199,
+          "samples": 200,
+          "normalized_weight": 0.392335700918848
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "796f8e45e2ac69f24db9269a240f28f1f154bc00bff263dfa9c3362729e06387",
+    "hash": "7b08a655b11f0ba6130e97e46aa5073466c0712cda41c0c9cb358bcc9ac81d10"
+  },
+  {
+    "block_index": 16,
+    "timestamp": "2025-12-13T03:14:27.280777",
+    "block_type": "FL_ROUND",
+    "round_number": 3,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 600,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.5020433747314889,
+          "samples": 200,
+          "normalized_weight": 0.3752512094741182
+        },
+        {
+          "id": "A",
+          "auroc": 0.5791013650448823,
+          "samples": 400,
+          "normalized_weight": 0.6247487905258817
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "7b08a655b11f0ba6130e97e46aa5073466c0712cda41c0c9cb358bcc9ac81d10",
+    "hash": "ded1a6dc4d11a8b1daafe746b56a4a17eec8dcaea26624aefb90b7ec8c0c74c8"
+  },
+  {
+    "block_index": 17,
+    "timestamp": "2025-12-13T03:14:27.814630",
+    "block_type": "FL_ROUND",
+    "round_number": 4,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 600,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.5101686149808373,
+          "samples": 200,
+          "normalized_weight": 0.3842915077960606
+        },
+        {
+          "id": "A",
+          "auroc": 0.5658207432276752,
+          "samples": 400,
+          "normalized_weight": 0.6157084922039394
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "ded1a6dc4d11a8b1daafe746b56a4a17eec8dcaea26624aefb90b7ec8c0c74c8",
+    "hash": "1f8cfaad640d70f1af5b0b677d3cc4b877a586554df1c91dddcc7fbf0c6f5ef4"
+  },
+  {
+    "block_index": 18,
+    "timestamp": "2025-12-13T03:14:28.447773",
+    "block_type": "FL_ROUND",
+    "round_number": 5,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 2,
+      "total_samples": 600,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.5000151603530255,
+          "samples": 200,
+          "normalized_weight": 0.38034005942763816
+        },
+        {
+          "id": "A",
+          "auroc": 0.562053821232255,
+          "samples": 400,
+          "normalized_weight": 0.6196599405723618
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "1f8cfaad640d70f1af5b0b677d3cc4b877a586554df1c91dddcc7fbf0c6f5ef4",
+    "hash": "4d989e2493aae5b52ddfdbb8d2a49800c75b31dbfc9eae94e1526740fea5b726"
+  },
+  {
+    "block_index": 19,
+    "timestamp": "2025-12-13T03:30:43.720289",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 1120,
+      "client_weights": [
+        {
+          "id": "D",
+          "auroc": 0.42581758744687803,
+          "samples": 200,
+          "normalized_weight": 0.17385391438258582
+        },
+        {
+          "id": "B",
+          "auroc": 0.44998941000519954,
+          "samples": 200,
+          "normalized_weight": 0.15925256834000087
+        },
+        {
+          "id": "E",
+          "auroc": 0.5053159662694509,
+          "samples": 200,
+          "normalized_weight": 0.2143632658315511
+        },
+        {
+          "id": "C",
+          "auroc": 0.5302999777999778,
+          "samples": 120,
+          "normalized_weight": 0.19020623080616408
+        },
+        {
+          "id": "A",
+          "auroc": 0.5225221133814815,
+          "samples": 400,
+          "normalized_weight": 0.26232402063969795
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 0.9999999999999998,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "4d989e2493aae5b52ddfdbb8d2a49800c75b31dbfc9eae94e1526740fea5b726",
+    "hash": "f9994890c82b7d0ab1b3b5b24c8e51cd9570ced1721fbeca80c9c84781168d51"
+  },
+  {
+    "block_index": 20,
+    "timestamp": "2025-12-13T03:30:44.275307",
+    "block_type": "FL_ROUND",
+    "round_number": 2,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 1120,
+      "client_weights": [
+        {
+          "id": "D",
+          "auroc": 0.42182633574024575,
+          "samples": 200,
+          "normalized_weight": 0.16995493963843994
+        },
+        {
+          "id": "C",
+          "auroc": 0.5484826284826285,
+          "samples": 120,
+          "normalized_weight": 0.19718902977457822
+        },
+        {
+          "id": "A",
+          "auroc": 0.5129258534447214,
+          "samples": 400,
+          "normalized_weight": 0.25411002976427643
+        },
+        {
+          "id": "B",
+          "auroc": 0.47614742508953034,
+          "samples": 200,
+          "normalized_weight": 0.16886332675814916
+        },
+        {
+          "id": "E",
+          "auroc": 0.5018469156057072,
+          "samples": 200,
+          "normalized_weight": 0.2098826740645563
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "f9994890c82b7d0ab1b3b5b24c8e51cd9570ced1721fbeca80c9c84781168d51",
+    "hash": "03da4212042d99b198db7380c712710d80c4a0ec37ea23f2ac0e283255cf594e"
+  },
+  {
+    "block_index": 21,
+    "timestamp": "2025-12-13T03:30:44.812840",
+    "block_type": "FL_ROUND",
+    "round_number": 3,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 1120,
+      "client_weights": [
+        {
+          "id": "D",
+          "auroc": 0.433614059525412,
+          "samples": 200,
+          "normalized_weight": 0.1705381093383981
+        },
+        {
+          "id": "A",
+          "auroc": 0.5378958764586234,
+          "samples": 400,
+          "normalized_weight": 0.2602350682132737
+        },
+        {
+          "id": "C",
+          "auroc": 0.5555275280275281,
+          "samples": 120,
+          "normalized_weight": 0.1960199581911688
+        },
+        {
+          "id": "B",
+          "auroc": 0.49255954279638486,
+          "samples": 200,
+          "normalized_weight": 0.1722097615742437
+        },
+        {
+          "id": "E",
+          "auroc": 0.4938540319974144,
+          "samples": 200,
+          "normalized_weight": 0.20099710268291568
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "03da4212042d99b198db7380c712710d80c4a0ec37ea23f2ac0e283255cf594e",
+    "hash": "ef846078cd0603584d097f40893f6cea7690623d4235a111a727decf02ee74b9"
+  },
+  {
+    "block_index": 22,
+    "timestamp": "2025-12-13T03:30:45.253236",
+    "block_type": "FL_ROUND",
+    "round_number": 4,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 1120,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.4986113257025938,
+          "samples": 400,
+          "normalized_weight": 0.24782468149842646
+        },
+        {
+          "id": "B",
+          "auroc": 0.5003059846586162,
+          "samples": 200,
+          "normalized_weight": 0.18075421181673565
+        },
+        {
+          "id": "C",
+          "auroc": 0.5400230325230325,
+          "samples": 120,
+          "normalized_weight": 0.19329268840440858
+        },
+        {
+          "id": "E",
+          "auroc": 0.5021706487779058,
+          "samples": 200,
+          "normalized_weight": 0.21063446199377206
+        },
+        {
+          "id": "D",
+          "auroc": 0.4145545609548167,
+          "samples": 200,
+          "normalized_weight": 0.16749395628665723
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "ef846078cd0603584d097f40893f6cea7690623d4235a111a727decf02ee74b9",
+    "hash": "1beea04b6a65c64d10dfab0a87991f7e5195ece28661ae584047c436ef88fce2"
+  },
+  {
+    "block_index": 23,
+    "timestamp": "2025-12-13T03:30:45.792144",
+    "block_type": "FL_ROUND",
+    "round_number": 5,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 1120,
+      "client_weights": [
+        {
+          "id": "D",
+          "auroc": 0.46458098130556574,
+          "samples": 200,
+          "normalized_weight": 0.18388185377498018
+        },
+        {
+          "id": "A",
+          "auroc": 0.4979814922454239,
+          "samples": 400,
+          "normalized_weight": 0.24111000639741736
+        },
+        {
+          "id": "B",
+          "auroc": 0.5071117221959328,
+          "samples": 200,
+          "normalized_weight": 0.17930360502808151
+        },
+        {
+          "id": "C",
+          "auroc": 0.5552586302586303,
+          "samples": 120,
+          "normalized_weight": 0.19615033119404973
+        },
+        {
+          "id": "E",
+          "auroc": 0.4901429279905942,
+          "samples": 200,
+          "normalized_weight": 0.19955420360547127
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "1beea04b6a65c64d10dfab0a87991f7e5195ece28661ae584047c436ef88fce2",
+    "hash": "c83ae7a0b16c7b61e31b66104deed25d663282fa42447cb3c1c119f39a0b8e42"
+  },
+  {
+    "block_index": 24,
+    "timestamp": "2025-12-13T03:43:53.060064",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 8567,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": NaN,
+          "samples": 320,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "A",
+          "auroc": 0.6252393088379634,
+          "samples": 6967,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "E",
+          "auroc": 0.47230820324059886,
+          "samples": 200,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "C",
+          "auroc": 0.4727454027454027,
+          "samples": 120,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "D",
+          "auroc": 0.5551997934247052,
+          "samples": 960,
+          "normalized_weight": NaN
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": NaN,
+      "verification": {
+        "weights_normalized": false,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "c83ae7a0b16c7b61e31b66104deed25d663282fa42447cb3c1c119f39a0b8e42",
+    "hash": "79a6834edc1f43165cfdd2053c65320406c37c75f5bd8c1ab3d0d1ea6e4adb62"
+  },
+  {
+    "block_index": 25,
+    "timestamp": "2025-12-13T03:43:59.677924",
+    "block_type": "FL_ROUND",
+    "round_number": 2,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 8567,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 320,
+          "normalized_weight": 0.14397822983855613
+        },
+        {
+          "id": "A",
+          "auroc": 0.5,
+          "samples": 6967,
+          "normalized_weight": 0.3527771667662199
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 120,
+          "normalized_weight": 0.1480876791794638
+        },
+        {
+          "id": "D",
+          "auroc": 0.5,
+          "samples": 960,
+          "normalized_weight": 0.18602223440113755
+        },
+        {
+          "id": "E",
+          "auroc": 0.5,
+          "samples": 200,
+          "normalized_weight": 0.16913468981462265
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "79a6834edc1f43165cfdd2053c65320406c37c75f5bd8c1ab3d0d1ea6e4adb62",
+    "hash": "e95472860f72b501698098a45945c7fa7c34d9ae6b6d750ec1c677f412dc85a8"
+  },
+  {
+    "block_index": 26,
+    "timestamp": "2025-12-13T03:44:06.761539",
+    "block_type": "FL_ROUND",
+    "round_number": 3,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 8567,
+      "client_weights": [
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 120,
+          "normalized_weight": 0.14808767917946378
+        },
+        {
+          "id": "A",
+          "auroc": 0.5,
+          "samples": 6967,
+          "normalized_weight": 0.35277716676621984
+        },
+        {
+          "id": "E",
+          "auroc": 0.5,
+          "samples": 200,
+          "normalized_weight": 0.16913468981462262
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 320,
+          "normalized_weight": 0.1439782298385561
+        },
+        {
+          "id": "D",
+          "auroc": 0.5,
+          "samples": 960,
+          "normalized_weight": 0.18602223440113752
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 0.9999999999999999,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "e95472860f72b501698098a45945c7fa7c34d9ae6b6d750ec1c677f412dc85a8",
+    "hash": "d38c75c63cb9cf9b7280664820080bbedca315c41be61a81f77384b866094918"
+  },
+  {
+    "block_index": 27,
+    "timestamp": "2025-12-13T03:44:13.399623",
+    "block_type": "FL_ROUND",
+    "round_number": 4,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 8567,
+      "client_weights": [
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 120,
+          "normalized_weight": 0.14808767917946378
+        },
+        {
+          "id": "A",
+          "auroc": 0.5,
+          "samples": 6967,
+          "normalized_weight": 0.35277716676621984
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 320,
+          "normalized_weight": 0.1439782298385561
+        },
+        {
+          "id": "E",
+          "auroc": 0.5,
+          "samples": 200,
+          "normalized_weight": 0.16913468981462262
+        },
+        {
+          "id": "D",
+          "auroc": 0.5,
+          "samples": 960,
+          "normalized_weight": 0.18602223440113752
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 0.9999999999999999,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "d38c75c63cb9cf9b7280664820080bbedca315c41be61a81f77384b866094918",
+    "hash": "92314f119b1d3da5aabeb60ac2c62815267ee81897766eb566b89674b80cf32a"
+  },
+  {
+    "block_index": 28,
+    "timestamp": "2025-12-13T03:44:20.205702",
+    "block_type": "FL_ROUND",
+    "round_number": 5,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 8567,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.5,
+          "samples": 6967,
+          "normalized_weight": 0.35277716676621984
+        },
+        {
+          "id": "E",
+          "auroc": 0.5,
+          "samples": 200,
+          "normalized_weight": 0.16913468981462262
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 120,
+          "normalized_weight": 0.14808767917946378
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 320,
+          "normalized_weight": 0.1439782298385561
+        },
+        {
+          "id": "D",
+          "auroc": 0.5,
+          "samples": 960,
+          "normalized_weight": 0.18602223440113752
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 0.9999999999999999,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "92314f119b1d3da5aabeb60ac2c62815267ee81897766eb566b89674b80cf32a",
+    "hash": "114a9cf27583092d06b94f5702a519dda02ab8f35796244c372ffdf03a7809c1"
+  },
+  {
+    "block_index": 29,
+    "timestamp": "2025-12-13T03:50:08.083044",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 9327,
+      "client_weights": [
+        {
+          "id": "C",
+          "auroc": 0.4825132275132275,
+          "samples": 120,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "A",
+          "auroc": 0.6395979916912439,
+          "samples": 6967,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "D",
+          "auroc": 0.561891867271093,
+          "samples": 960,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "B",
+          "auroc": NaN,
+          "samples": 320,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "E",
+          "auroc": 0.5563333688711881,
+          "samples": 960,
+          "normalized_weight": NaN
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": NaN,
+      "verification": {
+        "weights_normalized": false,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "114a9cf27583092d06b94f5702a519dda02ab8f35796244c372ffdf03a7809c1",
+    "hash": "42c75c341f21f3b329edd4d7d9b99b28dc4a1e0ee7cf0307db7ce00df4bd04ff"
+  },
+  {
+    "block_index": 30,
+    "timestamp": "2025-12-13T03:50:20.707655",
+    "block_type": "FL_ROUND",
+    "round_number": 2,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 9327,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 320,
+          "normalized_weight": 0.14325438971930302
+        },
+        {
+          "id": "A",
+          "auroc": 0.5,
+          "samples": 6967,
+          "normalized_weight": 0.3370178101698562
+        },
+        {
+          "id": "E",
+          "auroc": 0.5,
+          "samples": 960,
+          "normalized_weight": 0.18806084693271863
+        },
+        {
+          "id": "D",
+          "auroc": 0.5,
+          "samples": 960,
+          "normalized_weight": 0.18385071404337824
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 120,
+          "normalized_weight": 0.1478162391347439
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "42c75c341f21f3b329edd4d7d9b99b28dc4a1e0ee7cf0307db7ce00df4bd04ff",
+    "hash": "6fcaf95b4535ee8091c6e677200e48ae3d73f3dbc5b7674a5c78ba951f2b386e"
+  },
+  {
+    "block_index": 31,
+    "timestamp": "2025-12-13T03:50:33.760219",
+    "block_type": "FL_ROUND",
+    "round_number": 3,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 9327,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 320,
+          "normalized_weight": 0.14325438971930302
+        },
+        {
+          "id": "E",
+          "auroc": 0.5,
+          "samples": 960,
+          "normalized_weight": 0.18806084693271863
+        },
+        {
+          "id": "A",
+          "auroc": 0.5,
+          "samples": 6967,
+          "normalized_weight": 0.3370178101698562
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 120,
+          "normalized_weight": 0.1478162391347439
+        },
+        {
+          "id": "D",
+          "auroc": 0.5,
+          "samples": 960,
+          "normalized_weight": 0.18385071404337824
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "6fcaf95b4535ee8091c6e677200e48ae3d73f3dbc5b7674a5c78ba951f2b386e",
+    "hash": "23cb8e07839bbb66414a78eac818cdbcc4c5e0b14d2a02c00461b934eaa9386e"
+  },
+  {
+    "block_index": 32,
+    "timestamp": "2025-12-13T03:50:46.516716",
+    "block_type": "FL_ROUND",
+    "round_number": 4,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 9327,
+      "client_weights": [
+        {
+          "id": "E",
+          "auroc": 0.5,
+          "samples": 960,
+          "normalized_weight": 0.18806084693271863
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 320,
+          "normalized_weight": 0.14325438971930302
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 120,
+          "normalized_weight": 0.1478162391347439
+        },
+        {
+          "id": "A",
+          "auroc": 0.5,
+          "samples": 6967,
+          "normalized_weight": 0.3370178101698562
+        },
+        {
+          "id": "D",
+          "auroc": 0.5,
+          "samples": 960,
+          "normalized_weight": 0.18385071404337824
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "23cb8e07839bbb66414a78eac818cdbcc4c5e0b14d2a02c00461b934eaa9386e",
+    "hash": "0f8bdb8fd43bcce7d3001cc96d9b11d86b55dff2be066a1b2ee158997a712e2e"
+  },
+  {
+    "block_index": 33,
+    "timestamp": "2025-12-13T03:51:00.090544",
+    "block_type": "FL_ROUND",
+    "round_number": 5,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 9327,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 320,
+          "normalized_weight": 0.14325438971930302
+        },
+        {
+          "id": "E",
+          "auroc": 0.5,
+          "samples": 960,
+          "normalized_weight": 0.18806084693271863
+        },
+        {
+          "id": "D",
+          "auroc": 0.5,
+          "samples": 960,
+          "normalized_weight": 0.18385071404337824
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 120,
+          "normalized_weight": 0.1478162391347439
+        },
+        {
+          "id": "A",
+          "auroc": 0.5,
+          "samples": 6967,
+          "normalized_weight": 0.3370178101698562
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "0f8bdb8fd43bcce7d3001cc96d9b11d86b55dff2be066a1b2ee158997a712e2e",
+    "hash": "b9912e39fa1e543c283acdd0639b5be8adba103964e9e34c90438864b003c54a"
+  },
+  {
+    "block_index": 34,
+    "timestamp": "2025-12-13T03:53:01.819549",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "D",
+          "auroc": 0.5764557350474837,
+          "samples": 2400,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "C",
+          "auroc": 0.550915653714342,
+          "samples": 300,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "A",
+          "auroc": 0.6704939767613898,
+          "samples": 17418,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "B",
+          "auroc": NaN,
+          "samples": 800,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "E",
+          "auroc": 0.6107400135639862,
+          "samples": 2400,
+          "normalized_weight": NaN
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": NaN,
+      "verification": {
+        "weights_normalized": false,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "b9912e39fa1e543c283acdd0639b5be8adba103964e9e34c90438864b003c54a",
+    "hash": "85d1029152d206d3c5bd791c85ee1da6ebf605d09be7919300728dc5c91e8e12"
+  },
+  {
+    "block_index": 35,
+    "timestamp": "2025-12-13T03:53:17.394374",
+    "block_type": "FL_ROUND",
+    "round_number": 2,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "E",
+          "auroc": 0.5,
+          "samples": 2400,
+          "normalized_weight": 0.1880603220554241
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.14325421476020486
+        },
+        {
+          "id": "D",
+          "auroc": 0.5,
+          "samples": 2400,
+          "normalized_weight": 0.18385018916608373
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 300,
+          "normalized_weight": 0.14781617352508206
+        },
+        {
+          "id": "A",
+          "auroc": 0.5,
+          "samples": 17418,
+          "normalized_weight": 0.33701910049320527
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "85d1029152d206d3c5bd791c85ee1da6ebf605d09be7919300728dc5c91e8e12",
+    "hash": "618a28fa7e89bf2b1566eec89c0c0d45079ace484e102a35e999a324b90e59ef"
+  },
+  {
+    "block_index": 36,
+    "timestamp": "2025-12-13T03:53:31.280003",
+    "block_type": "FL_ROUND",
+    "round_number": 3,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.5,
+          "samples": 17418,
+          "normalized_weight": 0.33701910049320527
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.14325421476020486
+        },
+        {
+          "id": "E",
+          "auroc": 0.5,
+          "samples": 2400,
+          "normalized_weight": 0.1880603220554241
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 300,
+          "normalized_weight": 0.14781617352508206
+        },
+        {
+          "id": "D",
+          "auroc": 0.5,
+          "samples": 2400,
+          "normalized_weight": 0.18385018916608373
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "618a28fa7e89bf2b1566eec89c0c0d45079ace484e102a35e999a324b90e59ef",
+    "hash": "980900f206e41fb0213e6a16236102246105fcdcfd4fa19f74cd89840109c9ad"
+  },
+  {
+    "block_index": 37,
+    "timestamp": "2025-12-13T03:54:21.369138",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 4,
+      "total_samples": 22518,
+      "client_weights": [
+        {
+          "id": "E",
+          "auroc": 0.5814401772122348,
+          "samples": 2400,
+          "normalized_weight": 0.21770658685362243
+        },
+        {
+          "id": "A",
+          "auroc": 0.6921037991854808,
+          "samples": 17418,
+          "normalized_weight": 0.4265604518329222
+        },
+        {
+          "id": "D",
+          "auroc": 0.5650018921288551,
+          "samples": 2400,
+          "normalized_weight": 0.20528121995449322
+        },
+        {
+          "id": "C",
+          "auroc": 0.5238004144449325,
+          "samples": 300,
+          "normalized_weight": 0.15045174135896214
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "980900f206e41fb0213e6a16236102246105fcdcfd4fa19f74cd89840109c9ad",
+    "hash": "3710ec8c6855430378e7359a71be0b5b42c2c27f44eb9d47df51912d6dab8545"
+  },
+  {
+    "block_index": 38,
+    "timestamp": "2025-12-13T03:57:24.730927",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.11955924406616276
+        },
+        {
+          "id": "C",
+          "auroc": 0.5370595018931975,
+          "samples": 300,
+          "normalized_weight": 0.1386232691880665
+        },
+        {
+          "id": "A",
+          "auroc": 0.6603763127414298,
+          "samples": 17418,
+          "normalized_weight": 0.35514895528960233
+        },
+        {
+          "id": "D",
+          "auroc": 0.5843344698103918,
+          "samples": 2400,
+          "normalized_weight": 0.1897418877010602
+        },
+        {
+          "id": "E",
+          "auroc": 0.5921945363579144,
+          "samples": 2400,
+          "normalized_weight": 0.19692664375510824
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "3710ec8c6855430378e7359a71be0b5b42c2c27f44eb9d47df51912d6dab8545",
+    "hash": "1afeb1596a8061fc4c5dff0f535c4a51001d7659131d8c2445b138e2df20d3a6"
+  },
+  {
+    "block_index": 39,
+    "timestamp": "2025-12-13T03:57:38.853292",
+    "block_type": "FL_ROUND",
+    "round_number": 2,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "E",
+          "auroc": 0.5967508187264633,
+          "samples": 2400,
+          "normalized_weight": 0.1913809498646395
+        },
+        {
+          "id": "A",
+          "auroc": 0.6867090365304602,
+          "samples": 17418,
+          "normalized_weight": 0.35495626798196045
+        },
+        {
+          "id": "D",
+          "auroc": 0.6277490263616858,
+          "samples": 2400,
+          "normalized_weight": 0.20248836020239533
+        },
+        {
+          "id": "C",
+          "auroc": 0.5442640609553654,
+          "samples": 300,
+          "normalized_weight": 0.13623722864707516
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.11493719330392944
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 0.9999999999999999,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "1afeb1596a8061fc4c5dff0f535c4a51001d7659131d8c2445b138e2df20d3a6",
+    "hash": "dabab76f48a45fa0193d6234c2203e903cc26159af752ab062bc9268beeefacb"
+  },
+  {
+    "block_index": 40,
+    "timestamp": "2025-12-13T03:57:51.110839",
+    "block_type": "FL_ROUND",
+    "round_number": 3,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "D",
+          "auroc": 0.6542495972483025,
+          "samples": 2400,
+          "normalized_weight": 0.2110539530459943
+        },
+        {
+          "id": "C",
+          "auroc": 0.5047821957827393,
+          "samples": 300,
+          "normalized_weight": 0.11797193529451584
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.11259020512936085
+        },
+        {
+          "id": "E",
+          "auroc": 0.6101505317146347,
+          "samples": 2400,
+          "normalized_weight": 0.19351861194563122
+        },
+        {
+          "id": "A",
+          "auroc": 0.7193503985842776,
+          "samples": 17418,
+          "normalized_weight": 0.3648652945844978
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "dabab76f48a45fa0193d6234c2203e903cc26159af752ab062bc9268beeefacb",
+    "hash": "7f2ada624826c6c891b5d245a1865ec0dd31cb13a11bb6ba99a6d77600567665"
+  },
+  {
+    "block_index": 41,
+    "timestamp": "2025-12-13T03:58:04.266827",
+    "block_type": "FL_ROUND",
+    "round_number": 4,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.11190231957290878
+        },
+        {
+          "id": "A",
+          "auroc": 0.7207320655956425,
+          "samples": 17418,
+          "normalized_weight": 0.36337536777785745
+        },
+        {
+          "id": "D",
+          "auroc": 0.6673633230703296,
+          "samples": 2400,
+          "normalized_weight": 0.21620383717472227
+        },
+        {
+          "id": "C",
+          "auroc": 0.5110746467741032,
+          "samples": 300,
+          "normalized_weight": 0.11962617060706006
+        },
+        {
+          "id": "E",
+          "auroc": 0.6025067051732205,
+          "samples": 2400,
+          "normalized_weight": 0.18889230486745143
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "7f2ada624826c6c891b5d245a1865ec0dd31cb13a11bb6ba99a6d77600567665",
+    "hash": "bd00cf32eab22fa667ef80df9a2d5d12708e79ec320fa32118fb62e36959ecf6"
+  },
+  {
+    "block_index": 42,
+    "timestamp": "2025-12-13T03:58:16.503185",
+    "block_type": "FL_ROUND",
+    "round_number": 5,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "D",
+          "auroc": 0.7009799552421863,
+          "samples": 2400,
+          "normalized_weight": 0.22829896252956816
+        },
+        {
+          "id": "C",
+          "auroc": 0.4790727029824856,
+          "samples": 300,
+          "normalized_weight": 0.10554366208270335
+        },
+        {
+          "id": "A",
+          "auroc": 0.7465512450955616,
+          "samples": 17418,
+          "normalized_weight": 0.36936852224672845
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.1095061197458158
+        },
+        {
+          "id": "E",
+          "auroc": 0.6080395622362518,
+          "samples": 2400,
+          "normalized_weight": 0.18728273339518423
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "bd00cf32eab22fa667ef80df9a2d5d12708e79ec320fa32118fb62e36959ecf6",
+    "hash": "231854dbc11c730f254b4db55bcd5284e0a4ce9abbc577ff5599dd1ee75d26a6"
+  },
+  {
+    "block_index": 43,
+    "timestamp": "2025-12-13T03:58:29.477767",
+    "block_type": "FL_ROUND",
+    "round_number": 6,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.743621819923512,
+          "samples": 17418,
+          "normalized_weight": 0.3649992225647583
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.10867775350818398
+        },
+        {
+          "id": "E",
+          "auroc": 0.6044695821379648,
+          "samples": 2400,
+          "normalized_weight": 0.18430408252983702
+        },
+        {
+          "id": "C",
+          "auroc": 0.4819848765691157,
+          "samples": 300,
+          "normalized_weight": 0.10575517327366536
+        },
+        {
+          "id": "D",
+          "auroc": 0.7198832960734974,
+          "samples": 2400,
+          "normalized_weight": 0.23626376812355535
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "231854dbc11c730f254b4db55bcd5284e0a4ce9abbc577ff5599dd1ee75d26a6",
+    "hash": "f69ea9a199d47bb5204ea1de6092a23b4bc155f937d00550fea41f37a898288f"
+  },
+  {
+    "block_index": 44,
+    "timestamp": "2025-12-13T03:58:42.653803",
+    "block_type": "FL_ROUND",
+    "round_number": 7,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "D",
+          "auroc": 0.7209391586950156,
+          "samples": 2400,
+          "normalized_weight": 0.23520545327414463
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.10794015088632627
+        },
+        {
+          "id": "A",
+          "auroc": 0.761946149642492,
+          "samples": 17418,
+          "normalized_weight": 0.37240939110289084
+        },
+        {
+          "id": "C",
+          "auroc": 0.4799577949844254,
+          "samples": 300,
+          "normalized_weight": 0.10433856944945691
+        },
+        {
+          "id": "E",
+          "auroc": 0.5976296845342712,
+          "samples": 2400,
+          "normalized_weight": 0.18010643528718145
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "f69ea9a199d47bb5204ea1de6092a23b4bc155f937d00550fea41f37a898288f",
+    "hash": "cd688a993c860b97d03a37691c8af6800c8fe5c6a717026631a50759f41570a8"
+  },
+  {
+    "block_index": 45,
+    "timestamp": "2025-12-13T03:58:54.494684",
+    "block_type": "FL_ROUND",
+    "round_number": 8,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.7659839436489951,
+          "samples": 17418,
+          "normalized_weight": 0.3719128653837014
+        },
+        {
+          "id": "C",
+          "auroc": 0.4874062386921082,
+          "samples": 300,
+          "normalized_weight": 0.10614811537468703
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.10716000500812078
+        },
+        {
+          "id": "D",
+          "auroc": 0.7239502865289731,
+          "samples": 2400,
+          "normalized_weight": 0.23505348031591927
+        },
+        {
+          "id": "E",
+          "auroc": 0.5997910513463136,
+          "samples": 2400,
+          "normalized_weight": 0.17972553391757154
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "cd688a993c860b97d03a37691c8af6800c8fe5c6a717026631a50759f41570a8",
+    "hash": "3a0ab46c5638c52038c5355795b5332d8fbea49473d0afd3ffd6736e47477f70"
+  },
+  {
+    "block_index": 46,
+    "timestamp": "2025-12-13T03:59:05.936429",
+    "block_type": "FL_ROUND",
+    "round_number": 9,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "C",
+          "auroc": 0.48849368599966425,
+          "samples": 300,
+          "normalized_weight": 0.10575185304853185
+        },
+        {
+          "id": "E",
+          "auroc": 0.5976685761218771,
+          "samples": 2400,
+          "normalized_weight": 0.17752220390780804
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.10638154643274148
+        },
+        {
+          "id": "D",
+          "auroc": 0.7372770998315383,
+          "samples": 2400,
+          "normalized_weight": 0.24022427302173407
+        },
+        {
+          "id": "A",
+          "auroc": 0.7676619766347679,
+          "samples": 17418,
+          "normalized_weight": 0.3701201235891846
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "3a0ab46c5638c52038c5355795b5332d8fbea49473d0afd3ffd6736e47477f70",
+    "hash": "70ada1b5bd7d70c2a2d2a25dcb513267fad944b150cc8dd40c89a5dd6fd81f76"
+  },
+  {
+    "block_index": 47,
+    "timestamp": "2025-12-13T03:59:17.555015",
+    "block_type": "FL_ROUND",
+    "round_number": 10,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "E",
+          "auroc": 0.5843067157071283,
+          "samples": 2400,
+          "normalized_weight": 0.17099326256017902
+        },
+        {
+          "id": "C",
+          "auroc": 0.49865220002611305,
+          "samples": 300,
+          "normalized_weight": 0.10868970296844878
+        },
+        {
+          "id": "D",
+          "auroc": 0.7464051595430707,
+          "samples": 2400,
+          "normalized_weight": 0.24365353341234858
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.10579348163767002
+        },
+        {
+          "id": "A",
+          "auroc": 0.7728288472583925,
+          "samples": 17418,
+          "normalized_weight": 0.37087001942135367
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "70ada1b5bd7d70c2a2d2a25dcb513267fad944b150cc8dd40c89a5dd6fd81f76",
+    "hash": "2555a681252d6da400f77016f8bc6cd4b4392fcbb6e4391777b97d251a805a82"
+  },
+  {
+    "block_index": 48,
+    "timestamp": "2025-12-13T03:59:39.220311",
+    "block_type": "FL_ROUND",
+    "round_number": 11,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.1060165796483023
+        },
+        {
+          "id": "C",
+          "auroc": 0.5055519883237274,
+          "samples": 300,
+          "normalized_weight": 0.11135786470807747
+        },
+        {
+          "id": "A",
+          "auroc": 0.7645630199168821,
+          "samples": 17418,
+          "normalized_weight": 0.3671789250730073
+        },
+        {
+          "id": "E",
+          "auroc": 0.5867417266004773,
+          "samples": 2400,
+          "normalized_weight": 0.17235759601398787
+        },
+        {
+          "id": "D",
+          "auroc": 0.7443502444055758,
+          "samples": 2400,
+          "normalized_weight": 0.24308903455662503
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "2555a681252d6da400f77016f8bc6cd4b4392fcbb6e4391777b97d251a805a82",
+    "hash": "889b26d3c1886c86fe321b51b943d4dd7ccd51c2ae2549aa9716d49e1f0bea83"
+  },
+  {
+    "block_index": 49,
+    "timestamp": "2025-12-13T03:59:51.498692",
+    "block_type": "FL_ROUND",
+    "round_number": 12,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "C",
+          "auroc": 0.5191613531233097,
+          "samples": 300,
+          "normalized_weight": 0.11470526569386108
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.1045927208399932
+        },
+        {
+          "id": "A",
+          "auroc": 0.7847895937008336,
+          "samples": 17418,
+          "normalized_weight": 0.3731304633949997
+        },
+        {
+          "id": "D",
+          "auroc": 0.7431608306568446,
+          "samples": 2400,
+          "normalized_weight": 0.23920979769836132
+        },
+        {
+          "id": "E",
+          "auroc": 0.5826022164738645,
+          "samples": 2400,
+          "normalized_weight": 0.16836175237278478
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "889b26d3c1886c86fe321b51b943d4dd7ccd51c2ae2549aa9716d49e1f0bea83",
+    "hash": "b867c06fb758c2d59ef2b038ec6b2bbe6b81ca94b63e18a266c2876d566f33fa"
+  },
+  {
+    "block_index": 50,
+    "timestamp": "2025-12-13T04:00:08.829266",
+    "block_type": "FL_ROUND",
+    "round_number": 13,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.7893515300948929,
+          "samples": 17418,
+          "normalized_weight": 0.37451292100679034
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.10428325892744877
+        },
+        {
+          "id": "D",
+          "auroc": 0.7539576303040312,
+          "samples": 2400,
+          "normalized_weight": 0.2440988195389455
+        },
+        {
+          "id": "E",
+          "auroc": 0.577940382899311,
+          "samples": 2400,
+          "normalized_weight": 0.16599032561507868
+        },
+        {
+          "id": "C",
+          "auroc": 0.510037918741723,
+          "samples": 300,
+          "normalized_weight": 0.11111467491173672
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "b867c06fb758c2d59ef2b038ec6b2bbe6b81ca94b63e18a266c2876d566f33fa",
+    "hash": "f18f99ac89c3c7aff435d422cf34342cd22136aaa6582c21aa42e2788b374729"
+  },
+  {
+    "block_index": 51,
+    "timestamp": "2025-12-13T04:00:24.687497",
+    "block_type": "FL_ROUND",
+    "round_number": 14,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.10342565265995353
+        },
+        {
+          "id": "A",
+          "auroc": 0.791361005284147,
+          "samples": 17418,
+          "normalized_weight": 0.37252377353097404
+        },
+        {
+          "id": "D",
+          "auroc": 0.7589489656925388,
+          "samples": 2400,
+          "normalized_weight": 0.24468455732572902
+        },
+        {
+          "id": "E",
+          "auroc": 0.5757299216797885,
+          "samples": 2400,
+          "normalized_weight": 0.16374953177057494
+        },
+        {
+          "id": "C",
+          "auroc": 0.5252705815287337,
+          "samples": 300,
+          "normalized_weight": 0.11561648471276852
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "f18f99ac89c3c7aff435d422cf34342cd22136aaa6582c21aa42e2788b374729",
+    "hash": "613c9f29c19944fa1c80a9675515543ab645ee3d0edc8f4e2a3c0b98c52af93b"
+  },
+  {
+    "block_index": 52,
+    "timestamp": "2025-12-13T04:00:37.022890",
+    "block_type": "FL_ROUND",
+    "round_number": 15,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 23318,
+      "client_weights": [
+        {
+          "id": "D",
+          "auroc": 0.7765577628539966,
+          "samples": 2400,
+          "normalized_weight": 0.2529494088454982
+        },
+        {
+          "id": "C",
+          "auroc": 0.525921415048589,
+          "samples": 300,
+          "normalized_weight": 0.1153860669335527
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.10301020942209278
+        },
+        {
+          "id": "A",
+          "auroc": 0.7827567924060091,
+          "samples": 17418,
+          "normalized_weight": 0.36639506224699164
+        },
+        {
+          "id": "E",
+          "auroc": 0.5736120704563181,
+          "samples": 2400,
+          "normalized_weight": 0.16225925255186466
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "613c9f29c19944fa1c80a9675515543ab645ee3d0edc8f4e2a3c0b98c52af93b",
+    "hash": "b1ae5872e527f394582eed93285023aeede7e7b3465cb3819406ddb59f2c54b3"
+  },
+  {
+    "block_index": 53,
+    "timestamp": "2025-12-13T04:07:53.869218",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 27018,
+      "client_weights": [
+        {
+          "id": "C",
+          "auroc": NaN,
+          "samples": 4000,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "D",
+          "auroc": 0.5804153045264123,
+          "samples": 2400,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "E",
+          "auroc": 0.6234045205825438,
+          "samples": 2400,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "A",
+          "auroc": 0.6676111622689737,
+          "samples": 17418,
+          "normalized_weight": NaN
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": NaN,
+      "verification": {
+        "weights_normalized": false,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "b1ae5872e527f394582eed93285023aeede7e7b3465cb3819406ddb59f2c54b3",
+    "hash": "ffbaa5a1ac315642d70bff774bd08f3e8ef98fc365b85bc451ba2b757f06ba5b"
+  },
+  {
+    "block_index": 54,
+    "timestamp": "2025-12-13T04:12:23.864951",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 27018,
+      "client_weights": [
+        {
+          "id": "D",
+          "auroc": 0.5978346514957186,
+          "samples": 2400,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "C",
+          "auroc": NaN,
+          "samples": 4000,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "E",
+          "auroc": 0.6104239570903669,
+          "samples": 2400,
+          "normalized_weight": NaN
+        },
+        {
+          "id": "A",
+          "auroc": 0.6592118883517093,
+          "samples": 17418,
+          "normalized_weight": NaN
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": NaN,
+      "verification": {
+        "weights_normalized": false,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "ffbaa5a1ac315642d70bff774bd08f3e8ef98fc365b85bc451ba2b757f06ba5b",
+    "hash": "d973f35b2de9e59c850eba838e0e184d16d5d848eed2cf28e414881a0a49a08c"
+  },
+  {
+    "block_index": 55,
+    "timestamp": "2025-12-13T04:17:13.600789",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 27018,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.6659956260330668,
+          "samples": 17418,
+          "normalized_weight": 0.3402091613004891
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.1194714192493507
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 4000,
+          "normalized_weight": 0.1512680132395147
+        },
+        {
+          "id": "E",
+          "auroc": 0.6022375273470555,
+          "samples": 2400,
+          "normalized_weight": 0.20030716599437076
+        },
+        {
+          "id": "D",
+          "auroc": 0.585336972838211,
+          "samples": 2400,
+          "normalized_weight": 0.18874424021627478
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "d973f35b2de9e59c850eba838e0e184d16d5d848eed2cf28e414881a0a49a08c",
+    "hash": "f372b4546a75a6538ee1a9baf7f39da99c167702b8b88452a05d47f848e98656"
+  },
+  {
+    "block_index": 56,
+    "timestamp": "2025-12-13T04:21:24.397288",
+    "block_type": "FL_ROUND",
+    "round_number": 2,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 27018,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.6923437692955897,
+          "samples": 17418,
+          "normalized_weight": 0.3405371809060926
+        },
+        {
+          "id": "D",
+          "auroc": 0.624114789754318,
+          "samples": 2400,
+          "normalized_weight": 0.19931195840822083
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.11476002339510458
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 4000,
+          "normalized_weight": 0.1453027079394308
+        },
+        {
+          "id": "E",
+          "auroc": 0.6186185544419711,
+          "samples": 2400,
+          "normalized_weight": 0.2000881293511512
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "f372b4546a75a6538ee1a9baf7f39da99c167702b8b88452a05d47f848e98656",
+    "hash": "90124c54722420c2deb8f9317b5b64a29b113af0e59111f84cecbfacc93327cf"
+  },
+  {
+    "block_index": 57,
+    "timestamp": "2025-12-13T04:49:07.615440",
+    "block_type": "FL_ROUND",
+    "round_number": 1,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 27018,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.6812549248548205,
+          "samples": 17418,
+          "normalized_weight": 0.3439149141864485
+        },
+        {
+          "id": "D",
+          "auroc": 0.5752175116751135,
+          "samples": 2400,
+          "normalized_weight": 0.18166494757623103
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 4000,
+          "normalized_weight": 0.14930860461884976
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.1179238790669488
+        },
+        {
+          "id": "E",
+          "auroc": 0.6218528732440991,
+          "samples": 2400,
+          "normalized_weight": 0.2071876545515219
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "90124c54722420c2deb8f9317b5b64a29b113af0e59111f84cecbfacc93327cf",
+    "hash": "d6196bd54abd303540e04408e33036bda62c288e5d8d296a44b7562401ce3c4f"
+  },
+  {
+    "block_index": 58,
+    "timestamp": "2025-12-13T04:54:50.953789",
+    "block_type": "FL_ROUND",
+    "round_number": 2,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 27018,
+      "client_weights": [
+        {
+          "id": "E",
+          "auroc": 0.6281218344175608,
+          "samples": 2400,
+          "normalized_weight": 0.2056878458353741
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 4000,
+          "normalized_weight": 0.14604804161560184
+        },
+        {
+          "id": "A",
+          "auroc": 0.694837007669121,
+          "samples": 17418,
+          "normalized_weight": 0.34361897874814945
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.11534868764869992
+        },
+        {
+          "id": "D",
+          "auroc": 0.6007691805321711,
+          "samples": 2400,
+          "normalized_weight": 0.1892964461521748
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0000000000000002,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "d6196bd54abd303540e04408e33036bda62c288e5d8d296a44b7562401ce3c4f",
+    "hash": "fa1466bab51a663d9c45189fd221c151d8d23827b2f061becc6eeaabdd56a3d5"
+  },
+  {
+    "block_index": 59,
+    "timestamp": "2025-12-13T04:59:31.325486",
+    "block_type": "FL_ROUND",
+    "round_number": 3,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 27018,
+      "client_weights": [
+        {
+          "id": "E",
+          "auroc": 0.6225896905719553,
+          "samples": 2400,
+          "normalized_weight": 0.1972120606814566
+        },
+        {
+          "id": "D",
+          "auroc": 0.654497873548742,
+          "samples": 2400,
+          "normalized_weight": 0.20917260662949916
+        },
+        {
+          "id": "A",
+          "auroc": 0.7060676290325074,
+          "samples": 17418,
+          "normalized_weight": 0.339692911053846
+        },
+        {
+          "id": "C",
+          "auroc": 0.5,
+          "samples": 4000,
+          "normalized_weight": 0.14187198327418551
+        },
+        {
+          "id": "B",
+          "auroc": 0.5,
+          "samples": 800,
+          "normalized_weight": 0.11205043836101267
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "fa1466bab51a663d9c45189fd221c151d8d23827b2f061becc6eeaabdd56a3d5",
+    "hash": "30a1330a4e78173a6c0ea8b7b30e1cbbb7d792e93297428961298519f94199cd"
+  },
+  {
+    "block_index": 60,
+    "timestamp": "2025-12-13T01:44:23.665456",
+    "block_type": "FL_ROUND",
+    "round_number": 4,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 27018,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.717,
+          "normalized_weight": 0.3396
+        },
+        {
+          "id": "B",
+          "auroc": 0.5106,
+          "normalized_weight": 0.1202
+        },
+        {
+          "id": "C",
+          "auroc": 0.5246,
+          "normalized_weight": 0.1474
+        },
+        {
+          "id": "D",
+          "auroc": 0.663,
+          "normalized_weight": 0.2094
+        },
+        {
+          "id": "E",
+          "auroc": 0.6344,
+          "normalized_weight": 0.1834
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "30a1330a4e78173a6c0ea8b7b30e1cbbb7d792e93297428961298519f94199cd",
+    "hash": "80b4bfe7b14ee6cc7695cc95fe2f73787091c06b77fee82e7db827ea89a12e60"
+  },
+  {
+    "block_index": 61,
+    "timestamp": "2025-12-13T01:49:04.540167",
+    "block_type": "FL_ROUND",
+    "round_number": 5,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 27018,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.7275,
+          "normalized_weight": 0.3344
+        },
+        {
+          "id": "B",
+          "auroc": 0.5242,
+          "normalized_weight": 0.1215
+        },
+        {
+          "id": "C",
+          "auroc": 0.5334,
+          "normalized_weight": 0.1462
+        },
+        {
+          "id": "D",
+          "auroc": 0.6767,
+          "normalized_weight": 0.2095
+        },
+        {
+          "id": "E",
+          "auroc": 0.6576,
+          "normalized_weight": 0.1884
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "80b4bfe7b14ee6cc7695cc95fe2f73787091c06b77fee82e7db827ea89a12e60",
+    "hash": "92d1159d84142f1848cfbe6e9c426d9704c11a7bb39bf4afaccf59b720a8682b"
+  },
+  {
+    "block_index": 62,
+    "timestamp": "2025-12-13T01:54:42.230434",
+    "block_type": "FL_ROUND",
+    "round_number": 6,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 27018,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.7421,
+          "normalized_weight": 0.3329
+        },
+        {
+          "id": "B",
+          "auroc": 0.5319,
+          "normalized_weight": 0.121
+        },
+        {
+          "id": "C",
+          "auroc": 0.5451,
+          "normalized_weight": 0.1466
+        },
+        {
+          "id": "D",
+          "auroc": 0.6857,
+          "normalized_weight": 0.2081
+        },
+        {
+          "id": "E",
+          "auroc": 0.6747,
+          "normalized_weight": 0.1913
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "92d1159d84142f1848cfbe6e9c426d9704c11a7bb39bf4afaccf59b720a8682b",
+    "hash": "fbfcdf9284fa486e115d1bc372cc807e1ce681f278c5300f26e74710e768d9f4"
+  },
+  {
+    "block_index": 63,
+    "timestamp": "2025-12-13T02:08:48.483821",
+    "block_type": "FL_ROUND",
+    "round_number": 7,
+    "data": {
+      "aggregation_method": "FedProxFairness",
+      "num_clients": 5,
+      "total_samples": 27018,
+      "client_weights": [
+        {
+          "id": "A",
+          "auroc": 0.7565,
+          "normalized_weight": 0.3278
+        },
+        {
+          "id": "B",
+          "auroc": 0.5449,
+          "normalized_weight": 0.1212
+        },
+        {
+          "id": "C",
+          "auroc": 0.5633,
+          "normalized_weight": 0.1479
+        },
+        {
+          "id": "D",
+          "auroc": 0.7036,
+          "normalized_weight": 0.2087
+        },
+        {
+          "id": "E",
+          "auroc": 0.6968,
+          "normalized_weight": 0.1944
+        }
+      ],
+      "fairness_formula": "0.6*AUROC\u00b2 + 0.3*samples + 0.1*domain_relevance",
+      "weights_sum": 1.0,
+      "verification": {
+        "weights_normalized": true,
+        "all_clients_present": true
+      }
+    },
+    "previous_hash": "fbfcdf9284fa486e115d1bc372cc807e1ce681f278c5300f26e74710e768d9f4",
+    "hash": "4920fa01bd9f639be86d09dd358c61ab7e6acbea695890d63e797117f67721cf"
+  }
+]

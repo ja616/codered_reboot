@@ -1,0 +1,42 @@
+# ── Python ──────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# ── OS ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+tmp_pid.txt
+
+# ── Large model files (>100 MB GitHub limit) ────
+*.pth
+*.h5
+*.ckpt
+
+# ── Large data arrays (keep on separate drive) ──
+*.npy
+*.csv
+
+# ── Hospital raw data directories ────────────────
+data/
+src/hospital_a/data/
+src/hospital_b/data/
+src/hospital_c/data/
+src/hospital_d/data/
+src/hospital_e/data/
+
+# ── Old/duplicate frontend build ─────────────────
+frontend_integration/
+
+# ── Temp / dev artifacts ──────────────────────────
+temp_sssd/
+uploads/
+.vscode/
+.idea/
+
+# ── JS deps ──────────────────────────────────────
+node_modules/

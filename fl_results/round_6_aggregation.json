@@ -1,0 +1,43 @@
+{
+  "round": 6,
+  "timestamp": "2026-03-13T17:13:48.810205",
+  "num_clients": 5,
+  "total_samples": 26801,
+  "clients": [
+    {
+      "id": "A",
+      "auroc": 0.7612,
+      "samples": 19601,
+      "raw_weight": 0.6171,
+      "normalized_weight": 0.3519
+    },
+    {
+      "id": "B",
+      "auroc": 0.5545,
+      "samples": 1000,
+      "raw_weight": 0.2257,
+      "normalized_weight": 0.1287
+    },
+    {
+      "id": "C",
+      "auroc": 0.5391,
+      "samples": 200,
+      "raw_weight": 0.2066,
+      "normalized_weight": 0.1178
+    },
+    {
+      "id": "D",
+      "auroc": 0.7051,
+      "samples": 3000,
+      "raw_weight": 0.3819,
+      "normalized_weight": 0.2178
+    },
+    {
+      "id": "E",
+      "auroc": 0.6569,
+      "samples": 3000,
+      "raw_weight": 0.3225,
+      "normalized_weight": 0.1839
+    }
+  ]
+}
